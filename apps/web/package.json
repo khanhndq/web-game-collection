@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@vnplay/animal-chess": "workspace:*",
@@ -16,13 +16,13 @@
     "@vnplay/eight-ball": "workspace:*",
     "@vnplay/o-an-quan": "workspace:*",
     "@vnplay/xiangqi": "workspace:*",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.2"
+    "@types/react-dom": "^19.3.0"
   }
 }

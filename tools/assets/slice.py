@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cắt sprite sheet thành asset dùng được: assets/<game>/**/*.webp + manifest.json.
+"""Cắt sprite sheet thành asset dùng được: apps/web/public/assets/<game>/**/*.webp + manifest.json.
 
 Cài một lần:
     python3 -m venv tools/assets/.venv
@@ -22,7 +22,7 @@ from scipy import ndimage as ndi
 from specs import GAMES
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "assets"
+OUT = ROOT / "apps" / "web" / "public" / "assets"
 # Ảnh nguồn do AI tạo: thân sprite có alpha ~251-253 (không phải 255) và nền còn quầng alpha 1-12.
 # Kéo dải [LO, HI] về [0, 255] để thân đặc hẳn và nền sạch hẳn.
 ALPHA_LO, ALPHA_HI = 14, 244

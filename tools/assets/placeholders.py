@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Ảnh mặc định dùng tạm cho phần nhận diện chung -> assets/common/ (thay bằng ảnh thật sau).
+"""Ảnh mặc định dùng tạm cho phần nhận diện chung -> apps/web/public/assets/common/ (thay bằng ảnh thật sau).
 
 Chạy sau slice.py và preview.py vì ảnh bìa game lấy từ assets-preview/<game>-board.png.
-Khi có ảnh thật: chép đè đúng tên file trong assets/common/ và bỏ cờ "placeholder" trong manifest.
+Khi có ảnh thật: chép đè đúng tên file trong apps/web/public/assets/common/ và bỏ cờ "placeholder" trong manifest.
 
     tools/assets/.venv/bin/python tools/assets/placeholders.py
 """
@@ -11,7 +11,8 @@ from pathlib import Path
 
 from PIL import Image
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets"
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "apps" / "web" / "public" / "assets"
 OUT = ASSETS / "common"
 COVER_SIZE = (640, 400)
 COVERS = {  # game -> màu nền bìa
@@ -48,7 +49,7 @@ def main():
     (OUT / "avatar-default.svg").write_text(AVATAR)
     (OUT / "lobby-bg.svg").write_text(LOBBY_BG)
     for game, color in COVERS.items():
-        board = Image.open(ASSETS.parent / "assets-preview" / f"{game}-board.png").convert("RGB")
+        board = Image.open(ROOT / "assets-preview" / f"{game}-board.png").convert("RGB")
         cover = Image.new("RGB", COVER_SIZE, color)
         scale = min((COVER_SIZE[0] - 48) / board.width, (COVER_SIZE[1] - 48) / board.height)
         thumb = board.resize((round(board.width * scale), round(board.height * scale)), Image.LANCZOS)
@@ -59,7 +60,7 @@ def main():
                 "note": "Ảnh mặc định dùng tạm. Thay file cùng tên khi có ảnh thật.",
                 "files": files}
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print(f"{len(files)} file -> {OUT.relative_to(ASSETS.parent)}")
+    print(f"{len(files)} file -> {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

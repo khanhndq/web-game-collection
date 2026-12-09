@@ -17,7 +17,7 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  background: #1e293b url('/common/lobby-bg.svg') center / cover fixed;
+  background: #1e293b url('/assets/common/lobby-bg.svg') center / cover fixed;
 }
 
 button {
@@ -57,7 +57,19 @@ button:disabled {
   color: #e2e8f0;
 }
 
+.hub-header h1 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+  text-align: center;
+  color: #fff;
+}
+
+.hub-header p {
+  margin: 0;
+}
+
 .hub-logo {
+  width: auto;
   height: 64px;
   padding: 8px 18px;
   border-radius: 18px;
@@ -81,6 +93,8 @@ button:disabled {
   padding: 0;
   overflow: hidden;
   text-align: left;
+  text-decoration: none;
+  color: inherit;
   border: 0;
   border-radius: 18px;
   background: var(--paper);
@@ -91,16 +105,18 @@ button:disabled {
 .game-card img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
-.game-card:not(:disabled):hover {
+.game-card:not(:disabled, .is-disabled):hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 30px rgb(0 0 0 / 0.36);
 }
 
-.game-card:disabled img {
+.game-card:disabled img,
+.game-card.is-disabled img {
   filter: grayscale(0.7) brightness(0.8);
 }
 
@@ -134,6 +150,82 @@ button:disabled {
 
 .badge-play {
   background: var(--accent);
+}
+
+/* Phần chữ giới thiệu ở sảnh và dưới mỗi bàn chơi: nội dung cho người đọc và công cụ tìm kiếm. */
+.hub-about,
+.game-about {
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: var(--paper);
+  line-height: 1.6;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+}
+
+.hub-about {
+  margin-top: 32px;
+}
+
+.game-about {
+  width: min(860px, calc(100% - 24px));
+  margin: 12px auto 40px;
+}
+
+.hub-about h1,
+.hub-about h2,
+.game-about h2 {
+  margin: 18px 0 6px;
+  font-size: 1.15rem;
+}
+
+.hub-about > :first-child,
+.game-about h2:first-of-type {
+  margin-top: 0;
+}
+
+.hub-about p,
+.game-about p {
+  margin: 0 0 10px;
+}
+
+.hub-about ul,
+.game-about ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.hub-about li,
+.game-about li {
+  margin-bottom: 4px;
+}
+
+.hub-about a,
+.game-about a {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.crumbs {
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.game-about .game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.game-links a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  text-decoration: none;
 }
 
 /* ---------- Màn chơi ---------- */
