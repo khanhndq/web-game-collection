@@ -1,0 +1,14 @@
+{
+  "placeholder": true,
+  "note": "Ảnh mặc định dùng tạm. Thay file cùng tên khi có ảnh thật.",
+  "files": {
+    "logo": "logo.svg",
+    "avatar_default": "avatar-default.svg",
+    "lobby_background": "lobby-bg.svg",
+    "cover_caro": "cover-caro.webp",
+    "cover_chess": "cover-chess.webp",
+    "cover_xiangqi-chess": "cover-xiangqi-chess.webp",
+    "cover_animal-chess": "cover-animal-chess.webp",
+    "cover_o-an-quan": "cover-o-an-quan.webp"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "game": "caro",
+  "sprites": {
+    "pieces/x_classic": {
+      "file": "pieces/x_classic.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_white": {
+      "file": "pieces/x_white.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_black": {
+      "file": "pieces/x_black.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_ice": {
+      "file": "pieces/x_ice.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_classic": {
+      "file": "pieces/o_classic.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_white": {
+      "file": "pieces/o_white.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_black": {
+      "file": "pieces/o_black.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_ice": {
+      "file": "pieces/o_ice.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_neon": {
+      "file": "pieces/x_neon.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_gold": {
+      "file": "pieces/x_gold.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_amethyst": {
+      "file": "pieces/x_amethyst.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_sakura": {
+      "file": "pieces/x_sakura.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_neon": {
+      "file": "pieces/o_neon.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_gold": {
+      "file": "pieces/o_gold.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_amethyst": {
+      "file": "pieces/o_amethyst.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_sakura": {
+      "file": "pieces/o_sakura.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/x_candy": {
+      "file": "pieces/x_candy.webp",
+      "w": 210,
+      "h": 215
+    },
+    "pieces/o_candy": {
+      "file": "pieces/o_candy.webp",
+      "w": 210,
+      "h": 215
+    },
+    "board": {
+      "file": "board.webp",
+      "w": 936,
+      "h": 955
+    },
+    "highlight/cell_blue": {
+      "file": "highlight/cell_blue.webp",
+      "w": 155,
+      "h": 147
+    },
+    "highlight/cell_yellow": {
+      "file": "highlight/cell_yellow.webp",
+      "w": 157,
+      "h": 149
+    },
+    "highlight/last_move": {
+      "file": "highlight/last_move.webp",
+      "w": 167,
+      "h": 162
+    },
+    "highlight/win_line_candy": {
+      "file": "highlight/win_line_candy.webp",
+      "w": 432,
+      "h": 121
+    },
+    "highlight/win_line_blue": {
+      "file": "highlight/win_line_blue.webp",
+      "w": 457,
+      "h": 33
+    },
+    "highlight/win_line_red": {
+      "file": "highlight/win_line_red.webp",
+      "w": 455,
+      "h": 35
+    },
+    "highlight/win_line_gold": {
+      "file": "highlight/win_line_gold.webp",
+      "w": 459,
+      "h": 62
+    },
+    "highlight/win_line_sakura": {
+      "file": "highlight/win_line_sakura.webp",
+      "w": 493,
+      "h": 82
+    },
+    "ui/crown_gold": {
+      "file": "ui/crown_gold.webp",
+      "w": 160,
+      "h": 123
+    },
+    "ui/crown_silver": {
+      "file": "ui/crown_silver.webp",
+      "w": 160,
+      "h": 121
+    },
+    "ui/crown_bronze": {
+      "file": "ui/crown_bronze.webp",
+      "w": 157,
+      "h": 110
+    },
+    "ui/wreath": {
+      "file": "ui/wreath.webp",
+      "w": 158,
+      "h": 120
+    },
+    "buttons/home": {
+      "file": "buttons/home.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/undo": {
+      "file": "buttons/undo.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/redo": {
+      "file": "buttons/redo.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/settings": {
+      "file": "buttons/settings.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/info": {
+      "file": "buttons/info.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/sound": {
+      "file": "buttons/sound.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons/music": {
+      "file": "buttons/music.webp",
+      "w": 122,
+      "h": 123
+    },
+    "buttons-blue/home": {
+      "file": "buttons-blue/home.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/undo": {
+      "file": "buttons-blue/undo.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/restart": {
+      "file": "buttons-blue/restart.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/settings": {
+      "file": "buttons-blue/settings.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/info": {
+      "file": "buttons-blue/info.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/sound": {
+      "file": "buttons-blue/sound.webp",
+      "w": 156,
+      "h": 129
+    },
+    "buttons-blue/music": {
+      "file": "buttons-blue/music.webp",
+      "w": 156,
+      "h": 129
+    }
+  },
+  "anchors": {
+    "pieces": "center",
+    "buttons": "center",
+    "buttons-blue": "center"
+  },
+  "board": {
+    "sprite": "board",
+    "kind": "cells",
+    "cols": 15,
+    "rows": 15,
+    "colEdges": [
+      77,
+      128,
+      181,
+      233,
+      285,
+      338,
+      390,
+      442,
+      495,
+      547,
+      599,
+      651,
+      704,
+      757,
+      809,
+      860
+    ],
+    "rowEdges": [
+      87,
+      139,
+      191,
+      245,
+      299,
+      351,
+      403,
+      456,
+      510,
+      562,
+      614,
+      665,
+      718,
+      770,
+      822,
+      871
+    ],
+    "note": "Đánh vào tâm ô. Đường kẻ ngang trong ảnh không đều tuyệt đối (lệch tới 5px), dùng rowEdges đo thực tế."
+  }
+}

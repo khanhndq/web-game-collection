@@ -1,0 +1,278 @@
+{
+  "game": "o-an-quan",
+  "sprites": {
+    "board": {
+      "file": "board.webp",
+      "w": 1434,
+      "h": 514
+    },
+    "stones/dan_01": {
+      "file": "stones/dan_01.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_02": {
+      "file": "stones/dan_02.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_03": {
+      "file": "stones/dan_03.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_04": {
+      "file": "stones/dan_04.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_05": {
+      "file": "stones/dan_05.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_06": {
+      "file": "stones/dan_06.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_07": {
+      "file": "stones/dan_07.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_08": {
+      "file": "stones/dan_08.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_09": {
+      "file": "stones/dan_09.webp",
+      "w": 107,
+      "h": 89
+    },
+    "stones/dan_10": {
+      "file": "stones/dan_10.webp",
+      "w": 107,
+      "h": 89
+    },
+    "ui/stone_pile": {
+      "file": "ui/stone_pile.webp",
+      "w": 272,
+      "h": 197
+    },
+    "ui/logo": {
+      "file": "ui/logo.webp",
+      "w": 412,
+      "h": 417
+    },
+    "ui/background": {
+      "file": "ui/background.webp",
+      "w": 435,
+      "h": 416
+    },
+    "ui/turn_you": {
+      "file": "ui/turn_you.webp",
+      "w": 374,
+      "h": 91
+    },
+    "ui/turn_opponent": {
+      "file": "ui/turn_opponent.webp",
+      "w": 374,
+      "h": 90
+    },
+    "ui/thinking": {
+      "file": "ui/thinking.webp",
+      "w": 373,
+      "h": 89
+    },
+    "ui/play_now": {
+      "file": "ui/play_now.webp",
+      "w": 399,
+      "h": 106
+    },
+    "quan/lotus": {
+      "file": "quan/lotus.webp",
+      "w": 263,
+      "h": 210
+    },
+    "quan/cloud": {
+      "file": "quan/cloud.webp",
+      "w": 262,
+      "h": 209
+    },
+    "highlight/pit": {
+      "file": "highlight/pit.webp",
+      "w": 297,
+      "h": 244
+    },
+    "buttons-cloud/home": {
+      "file": "buttons-cloud/home.webp",
+      "w": 221,
+      "h": 213
+    },
+    "buttons-cloud/restart": {
+      "file": "buttons-cloud/restart.webp",
+      "w": 221,
+      "h": 213
+    },
+    "buttons-cloud/play": {
+      "file": "buttons-cloud/play.webp",
+      "w": 221,
+      "h": 213
+    },
+    "buttons-cloud/sound": {
+      "file": "buttons-cloud/sound.webp",
+      "w": 221,
+      "h": 213
+    },
+    "buttons-cloud/settings": {
+      "file": "buttons-cloud/settings.webp",
+      "w": 221,
+      "h": 213
+    },
+    "buttons/home": {
+      "file": "buttons/home.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/undo": {
+      "file": "buttons/undo.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/restart": {
+      "file": "buttons/restart.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/settings": {
+      "file": "buttons/settings.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/info": {
+      "file": "buttons/info.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/sound": {
+      "file": "buttons/sound.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/music": {
+      "file": "buttons/music.webp",
+      "w": 236,
+      "h": 242
+    }
+  },
+  "anchors": {
+    "stones": "center",
+    "buttons": "center",
+    "buttons-cloud": "center"
+  },
+  "board": {
+    "sprite": "board",
+    "kind": "pits",
+    "pits": [
+      {
+        "index": 0,
+        "kind": "quan",
+        "cx": 150,
+        "cy": 256,
+        "w": 190,
+        "h": 360
+      },
+      {
+        "index": 1,
+        "kind": "dan",
+        "cx": 352,
+        "cy": 155,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 2,
+        "kind": "dan",
+        "cx": 537,
+        "cy": 155,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 3,
+        "kind": "dan",
+        "cx": 720,
+        "cy": 155,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 4,
+        "kind": "dan",
+        "cx": 902,
+        "cy": 155,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 5,
+        "kind": "dan",
+        "cx": 1085,
+        "cy": 155,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 6,
+        "kind": "quan",
+        "cx": 1286,
+        "cy": 256,
+        "w": 190,
+        "h": 360
+      },
+      {
+        "index": 7,
+        "kind": "dan",
+        "cx": 1085,
+        "cy": 354,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 8,
+        "kind": "dan",
+        "cx": 902,
+        "cy": 354,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 9,
+        "kind": "dan",
+        "cx": 720,
+        "cy": 354,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 10,
+        "kind": "dan",
+        "cx": 537,
+        "cy": 354,
+        "w": 160,
+        "h": 166
+      },
+      {
+        "index": 11,
+        "kind": "dan",
+        "cx": 352,
+        "cy": 354,
+        "w": 160,
+        "h": 166
+      }
+    ],
+    "note": "cx, cy là tâm ô; w, h là vùng đặt sỏi/nhận click. Số lượng sỏi lấy từ engine, không suy từ ảnh."
+  }
+}

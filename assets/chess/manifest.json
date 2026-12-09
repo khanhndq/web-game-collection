@@ -1,0 +1,178 @@
+{
+  "game": "chess",
+  "sprites": {
+    "pieces/white_k": {
+      "file": "pieces/white_k.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/white_q": {
+      "file": "pieces/white_q.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/white_r": {
+      "file": "pieces/white_r.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/white_b": {
+      "file": "pieces/white_b.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/white_n": {
+      "file": "pieces/white_n.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/white_p": {
+      "file": "pieces/white_p.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_k": {
+      "file": "pieces/black_k.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_q": {
+      "file": "pieces/black_q.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_r": {
+      "file": "pieces/black_r.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_b": {
+      "file": "pieces/black_b.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_n": {
+      "file": "pieces/black_n.webp",
+      "w": 200,
+      "h": 353
+    },
+    "pieces/black_p": {
+      "file": "pieces/black_p.webp",
+      "w": 200,
+      "h": 353
+    },
+    "tiles/light": {
+      "file": "tiles/light.webp",
+      "w": 231,
+      "h": 231
+    },
+    "tiles/dark": {
+      "file": "tiles/dark.webp",
+      "w": 230,
+      "h": 231
+    },
+    "board": {
+      "file": "board.webp",
+      "w": 661,
+      "h": 699
+    },
+    "highlight/move": {
+      "file": "highlight/move.webp",
+      "w": 165,
+      "h": 164
+    },
+    "highlight/capture": {
+      "file": "highlight/capture.webp",
+      "w": 174,
+      "h": 167
+    },
+    "highlight/last_move": {
+      "file": "highlight/last_move.webp",
+      "w": 171,
+      "h": 167
+    },
+    "highlight/selected": {
+      "file": "highlight/selected.webp",
+      "w": 207,
+      "h": 196
+    },
+    "highlight/move_dot": {
+      "file": "highlight/move_dot.webp",
+      "w": 114,
+      "h": 117
+    },
+    "highlight/capture_ring": {
+      "file": "highlight/capture_ring.webp",
+      "w": 206,
+      "h": 206
+    },
+    "buttons/home": {
+      "file": "buttons/home.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/undo": {
+      "file": "buttons/undo.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/redo": {
+      "file": "buttons/redo.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/settings": {
+      "file": "buttons/settings.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/info": {
+      "file": "buttons/info.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/sound": {
+      "file": "buttons/sound.webp",
+      "w": 171,
+      "h": 176
+    },
+    "buttons/music": {
+      "file": "buttons/music.webp",
+      "w": 171,
+      "h": 176
+    }
+  },
+  "anchors": {
+    "pieces": "bottom-center",
+    "buttons": "center"
+  },
+  "board": {
+    "sprite": "board",
+    "kind": "cells",
+    "cols": 8,
+    "rows": 8,
+    "colEdges": [
+      45,
+      118,
+      191,
+      263,
+      335,
+      406,
+      478,
+      550,
+      621
+    ],
+    "rowEdges": [
+      50,
+      125,
+      199,
+      274,
+      348,
+      423,
+      497,
+      572,
+      647
+    ],
+    "note": "Hàng 0 là hàng 8 (Đen ở trên), a1 là ô tối. Ô không vuông hẳn (72x74.6px). Bàn chỉ 661x692px; cần nét hơn thì ghép 8x8 từ tiles/light + tiles/dark (229px)."
+  }
+}

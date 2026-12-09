@@ -1,0 +1,183 @@
+{
+  "game": "animal-chess",
+  "sprites": {
+    "pieces/red_elephant": {
+      "file": "pieces/red_elephant.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_lion": {
+      "file": "pieces/red_lion.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_tiger": {
+      "file": "pieces/red_tiger.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_leopard": {
+      "file": "pieces/red_leopard.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_dog": {
+      "file": "pieces/red_dog.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_wolf": {
+      "file": "pieces/red_wolf.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_cat": {
+      "file": "pieces/red_cat.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/red_rat": {
+      "file": "pieces/red_rat.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_elephant": {
+      "file": "pieces/blue_elephant.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_lion": {
+      "file": "pieces/blue_lion.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_tiger": {
+      "file": "pieces/blue_tiger.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_leopard": {
+      "file": "pieces/blue_leopard.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_dog": {
+      "file": "pieces/blue_dog.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_wolf": {
+      "file": "pieces/blue_wolf.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_cat": {
+      "file": "pieces/blue_cat.webp",
+      "w": 194,
+      "h": 205
+    },
+    "pieces/blue_rat": {
+      "file": "pieces/blue_rat.webp",
+      "w": 194,
+      "h": 205
+    },
+    "ui/flag_red": {
+      "file": "ui/flag_red.webp",
+      "w": 106,
+      "h": 146
+    },
+    "ui/flag_blue": {
+      "file": "ui/flag_blue.webp",
+      "w": 120,
+      "h": 147
+    },
+    "highlight/select": {
+      "file": "highlight/select.webp",
+      "w": 138,
+      "h": 130
+    },
+    "highlight/move": {
+      "file": "highlight/move.webp",
+      "w": 133,
+      "h": 126
+    },
+    "highlight/capture": {
+      "file": "highlight/capture.webp",
+      "w": 133,
+      "h": 127
+    },
+    "board": {
+      "file": "board.webp",
+      "w": 996,
+      "h": 1285
+    },
+    "buttons/home": {
+      "file": "buttons/home.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/undo": {
+      "file": "buttons/undo.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/restart": {
+      "file": "buttons/restart.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/settings": {
+      "file": "buttons/settings.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/info": {
+      "file": "buttons/info.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/sound": {
+      "file": "buttons/sound.webp",
+      "w": 236,
+      "h": 242
+    },
+    "buttons/music": {
+      "file": "buttons/music.webp",
+      "w": 236,
+      "h": 242
+    }
+  },
+  "anchors": {
+    "pieces": "center",
+    "buttons": "center"
+  },
+  "board": {
+    "sprite": "board",
+    "kind": "cells",
+    "cols": 7,
+    "rows": 9,
+    "colEdges": [
+      29,
+      160,
+      295,
+      428,
+      566,
+      700,
+      835,
+      967
+    ],
+    "rowEdges": [
+      30,
+      167,
+      307,
+      446,
+      580,
+      714,
+      847,
+      981,
+      1116,
+      1253
+    ],
+    "note": "board[y][x]; y=0 là hàng 9 (phe Xanh, phía trên). Địa hình đã vẽ sẵn trong ảnh."
+  }
+}

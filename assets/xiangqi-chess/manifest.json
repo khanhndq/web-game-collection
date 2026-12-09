@@ -1,0 +1,184 @@
+{
+  "game": "xiangqi-chess",
+  "sprites": {
+    "pieces/red_k": {
+      "file": "pieces/red_k.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_a": {
+      "file": "pieces/red_a.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_e": {
+      "file": "pieces/red_e.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_h": {
+      "file": "pieces/red_h.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_r": {
+      "file": "pieces/red_r.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_c": {
+      "file": "pieces/red_c.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/red_p": {
+      "file": "pieces/red_p.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_k": {
+      "file": "pieces/black_k.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_a": {
+      "file": "pieces/black_a.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_e": {
+      "file": "pieces/black_e.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_h": {
+      "file": "pieces/black_h.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_r": {
+      "file": "pieces/black_r.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_c": {
+      "file": "pieces/black_c.webp",
+      "w": 216,
+      "h": 208
+    },
+    "pieces/black_p": {
+      "file": "pieces/black_p.webp",
+      "w": 216,
+      "h": 208
+    },
+    "board": {
+      "file": "board.webp",
+      "w": 1138,
+      "h": 1261
+    },
+    "highlight/selected": {
+      "file": "highlight/selected.webp",
+      "w": 165,
+      "h": 163
+    },
+    "highlight/move": {
+      "file": "highlight/move.webp",
+      "w": 154,
+      "h": 154
+    },
+    "highlight/capture": {
+      "file": "highlight/capture.webp",
+      "w": 152,
+      "h": 150
+    },
+    "ui/side_red": {
+      "file": "ui/side_red.webp",
+      "w": 200,
+      "h": 193
+    },
+    "ui/side_black": {
+      "file": "ui/side_black.webp",
+      "w": 200,
+      "h": 193
+    },
+    "ui/crown_gold": {
+      "file": "ui/crown_gold.webp",
+      "w": 129,
+      "h": 107
+    },
+    "ui/crown_silver": {
+      "file": "ui/crown_silver.webp",
+      "w": 129,
+      "h": 107
+    },
+    "buttons/home": {
+      "file": "buttons/home.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/undo": {
+      "file": "buttons/undo.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/restart": {
+      "file": "buttons/restart.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/settings": {
+      "file": "buttons/settings.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/info": {
+      "file": "buttons/info.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/sound": {
+      "file": "buttons/sound.webp",
+      "w": 120,
+      "h": 114
+    },
+    "buttons/music": {
+      "file": "buttons/music.webp",
+      "w": 120,
+      "h": 114
+    }
+  },
+  "anchors": {
+    "pieces": "center",
+    "buttons": "center"
+  },
+  "board": {
+    "sprite": "board",
+    "kind": "points",
+    "cols": 9,
+    "rows": 10,
+    "xs": [
+      88,
+      211,
+      330,
+      449,
+      569,
+      689,
+      808,
+      927,
+      1049
+    ],
+    "ys": [
+      89,
+      210,
+      332,
+      453,
+      572,
+      682,
+      798,
+      918,
+      1037,
+      1160
+    ],
+    "note": "Quân đặt trên giao điểm (xs[x], ys[y]); y=0 là phía Đen. Khoảng sông hẹp hơn các hàng khác, phải dùng bảng ys, không chia đều."
+  }
+}
