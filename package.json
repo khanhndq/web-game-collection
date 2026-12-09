@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter @vnplay/web dev",
     "build": "pnpm --filter @vnplay/web build",
+    "start": "pnpm --filter @vnplay/web start",
     "test": "vitest run",
     "typecheck": "pnpm -r typecheck"
   },

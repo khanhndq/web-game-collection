@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dựng thử bàn cờ với quân ở thế xuất phát -> assets-preview/<game>-board.png.
 
-Chỉ đọc assets/<game>/manifest.json và các file .webp, đúng như app sẽ làm, nên đây là phép thử
+Chỉ đọc apps/web/public/assets/<game>/manifest.json và các file .webp, đúng như app sẽ làm, nên đây là phép thử
 cho manifest: quân lệch ô nghĩa là tọa độ trong specs.py sai.
 
     tools/assets/.venv/bin/python tools/assets/preview.py
@@ -11,7 +11,8 @@ from pathlib import Path
 
 from PIL import Image
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets"
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "apps" / "web" / "public" / "assets"
 
 
 class Game:
@@ -39,9 +40,9 @@ class Game:
     def save(self, game_id):
         bg = Image.new("RGBA", self.canvas.size, (28, 30, 40, 255))
         bg.alpha_composite(self.canvas)
-        out = ASSETS.parent / "assets-preview" / f"{game_id}-board.png"
+        out = ROOT / "assets-preview" / f"{game_id}-board.png"
         bg.convert("RGB").save(out)
-        print(out.relative_to(ASSETS.parent))
+        print(out.relative_to(ROOT))
 
 
 def chess():

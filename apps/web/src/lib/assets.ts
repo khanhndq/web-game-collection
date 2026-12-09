@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
+import { asset } from './asset-url';
 
-/** Đường dẫn tới file trong thư mục assets/ (được Vite phục vụ ở gốc site). */
-export function asset(path: string): string {
-  return `${import.meta.env.BASE_URL}${path}`;
-}
+export { asset };
 
 export interface SpriteInfo {
   file: string;
