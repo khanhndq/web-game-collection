@@ -9,10 +9,11 @@ import {
   type Player,
   type Rules,
 } from '@vnplay/o-an-quan';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type Manifest, spriteUrl, useManifest } from '../lib/assets';
+import { play } from '../lib/audio';
 import { oneOf, usePersistentState } from '../lib/storage';
-import { Dialog, IconButton, Segmented } from '../ui/controls';
+import { AudioButtons, Dialog, IconButton, Segmented } from '../ui/controls';
 import { directionFor, OanquanBoard } from './OanquanBoard';
 import { useBot } from './useBot';
 import {
@@ -70,8 +71,6 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
   const [quanValue, setQuanValue] = usePersistentState('oaq.quanValue', '10', oneOf(QUAN_VALUES));
   const [youngQuan, setYoungQuan] = usePersistentState<YoungQuan>('oaq.youngQuan', 'off', oneOf(YOUNG_QUAN));
   const [gap, setGap] = usePersistentState('oaq.emptyQuanGap', 'yes', oneOf(GAP));
-  const [soundOn, setSoundOn] = usePersistentState('vnplay.sound', true);
-  const [musicOn, setMusicOn] = usePersistentState('vnplay.music', true);
 
   const rules = useMemo<Rules>(
     () => ({
@@ -109,7 +108,10 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
     setPlayback(null);
     setSelected(null);
   }, []);
-  const newGame = () => startGame(rules, firstPlayer);
+  const newGame = () => {
+    play('start');
+    startGame(rules, firstPlayer);
+  };
 
   // Đổi luật hoặc người đi trước: bắt đầu ván mới với cấu hình mới.
   const [config, setConfig] = useState({ rules, firstPlayer });
@@ -133,6 +135,11 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
     const { events, index } = playback;
     const wait = index === 0 ? 0 : eventDuration(events[index - 1]!, speed);
     const timer = setTimeout(() => {
+      // Tiếng của sự kiện sắp hiện: bốc sỏi, thả từng viên, ăn quân.
+      const event = events[index];
+      if (event?.type === 'DROP') play('drop');
+      else if (event?.type === 'CAPTURE') play('capture');
+      else if (event?.type === 'PICKUP' || event?.type === 'REFILL') play('pickup');
       setPlayback((current) => {
         if (current !== playback) return current;
         if (index >= events.length) return null;
@@ -174,6 +181,7 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
   const canUndo = undoIndex >= 0 && !animating && !thinking;
   const undo = () => {
     if (!canUndo) return;
+    play('undo');
     setSnap(history[undoIndex]!);
     setHistory(history.slice(0, undoIndex));
     setSelected(null);
@@ -181,6 +189,14 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
 
   const names: [string, string] = mode === 'bot' ? ['Bạn', `Máy (${LEVEL_NAMES[difficulty]})`] : ['Người chơi 1', 'Người chơi 2'];
   const status = describeStatus(state, mode, names, { animating, thinking, mover: playback?.mover ?? null });
+
+  // Tín hiệu thắng / thua / hòa, phát một lần khi hoạt cảnh của lượt cuối chạy xong.
+  const ended = !animating && state.result !== null;
+  const wasEnded = useRef(ended);
+  useEffect(() => {
+    if (ended && !wasEnded.current) play(status.tone === 'turn' ? 'draw' : status.tone, { delay: 0.2 });
+    wasEnded.current = ended;
+  });
   const banner =
     mode !== 'bot' || !playing || animating
       ? null
@@ -231,18 +247,7 @@ function OanquanGame({ manifest, onHome }: { manifest: Manifest<PitBoard>; onHom
           <IconButton src={button('restart')} label="Ván mới" onClick={newGame} />
           <IconButton src={button('settings')} label="Cài đặt" onClick={() => setDialog('settings')} />
           <IconButton src={button('info')} label="Luật chơi" onClick={() => setDialog('info')} />
-          <IconButton
-            src={button('sound')}
-            label={`Âm thanh: ${soundOn ? 'bật' : 'tắt'} (chưa có file âm thanh)`}
-            pressed={soundOn}
-            onClick={() => setSoundOn(!soundOn)}
-          />
-          <IconButton
-            src={button('music')}
-            label={`Nhạc nền: ${musicOn ? 'bật' : 'tắt'} (chưa có file nhạc)`}
-            pressed={musicOn}
-            onClick={() => setMusicOn(!musicOn)}
-          />
+          <AudioButtons game="o-an-quan" button={button} />
         </div>
       </header>
 

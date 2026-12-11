@@ -1,5 +1,6 @@
 // Các control dùng chung cho mọi màn chơi.
 import { type ReactNode, useEffect, useRef } from 'react';
+import { play, setSoundEnabled, type SoundTheme, useAudioSettings } from '../lib/audio';
 
 export function IconButton(props: {
   src: string;
@@ -16,10 +17,43 @@ export function IconButton(props: {
       aria-pressed={props.pressed}
       title={props.label}
       disabled={props.disabled}
-      onClick={props.onClick}
+      onClick={() => {
+        play('click');
+        props.onClick();
+      }}
     >
       <img src={props.src} alt="" draggable={false} />
     </button>
+  );
+}
+
+/**
+ * Hai nút bật / tắt âm thanh và nhạc nền trên thanh tiêu đề của mọi game; cũng là nơi chọn bộ tiếng của game.
+ * `button` trả về ảnh nút theo tên.
+ */
+export function AudioButtons({ game, button }: { game: SoundTheme; button: (name: string) => string }) {
+  const audio = useAudioSettings(game);
+  return (
+    <>
+      <IconButton
+        src={button('sound')}
+        label={`Âm thanh: ${audio.sound ? 'bật' : 'tắt'}`}
+        pressed={audio.sound}
+        onClick={() => {
+          const on = !audio.sound;
+          audio.setSound(on);
+          // Bật lại thì phát ngay một tiếng để người chơi biết âm thanh đã có.
+          setSoundEnabled(on);
+          play('click');
+        }}
+      />
+      <IconButton
+        src={button('music')}
+        label={`Nhạc nền: ${audio.music ? 'bật' : 'tắt'}`}
+        pressed={audio.music}
+        onClick={() => audio.setMusic(!audio.music)}
+      />
+    </>
   );
 }
 
@@ -38,7 +72,11 @@ export function Segmented<T extends string>(props: {
             key={option.value}
             type="button"
             aria-pressed={option.value === props.value}
-            onClick={() => option.value !== props.value && props.onChange(option.value)}
+            onClick={() => {
+              if (option.value === props.value) return;
+              play('click');
+              props.onChange(option.value);
+            }}
           >
             {option.label}
           </button>

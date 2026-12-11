@@ -10,10 +10,11 @@ import {
   type RuleId,
   undoMove,
 } from '@vnplay/caro';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { type CellBoard, type Manifest, spriteUrl, useManifest } from '../lib/assets';
+import { play as playSound } from '../lib/audio';
 import { oneOf, usePersistentState } from '../lib/storage';
-import { Dialog, IconButton, Segmented } from '../ui/controls';
+import { AudioButtons, Dialog, IconButton, Segmented } from '../ui/controls';
 import { CaroBoard } from './CaroBoard';
 import { pieceSprite, type Skin, SKIN_NAMES, SKINS } from './skins';
 import { useBot } from './useBot';
@@ -64,8 +65,6 @@ function CaroGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome:
   const [humanSide, setHumanSide] = usePersistentState<Player>('caro.side', 'X', oneOf(SIDES));
   const [skin, setSkin] = usePersistentState<Skin>('caro.skin', 'candy', oneOf(SKINS));
   const [ruleId, setRuleId] = usePersistentState<RuleId>('caro.rule', DEFAULT_RULES.id, oneOf(RULE_IDS));
-  const [soundOn, setSoundOn] = usePersistentState('vnplay.sound', true);
-  const [musicOn, setMusicOn] = usePersistentState('vnplay.music', true);
 
   const [state, setState] = useState<GameState>(() => createGame({ ...DEFAULT_RULES, id: ruleId }));
   /** Các nước đã hoàn tác, redo[0] là nước sẽ đi lại trước tiên. */
@@ -80,6 +79,7 @@ function CaroGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome:
   const newGame = useCallback((rule: RuleId = ruleId) => {
     setState(createGame({ ...DEFAULT_RULES, id: rule }));
     setRedo([]);
+    playSound('start');
   }, [ruleId]);
 
   // Lượt của máy
@@ -122,6 +122,7 @@ function CaroGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome:
   const canUndo = state.moves.length >= undoPlies;
   const undo = () => {
     if (!canUndo) return;
+    playSound('undo');
     setRedo([...state.moves.slice(-undoPlies), ...redo]);
     setState(undoMove(state, undoPlies));
   };
@@ -143,6 +144,16 @@ function CaroGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome:
   };
 
   const status = describeStatus(state, mode, humanSide, thinking);
+
+  // Âm thanh: tiếng đặt quân cho mỗi nước mới (của người, của máy, hay đi lại), và tín hiệu khi ván kết thúc.
+  const heard = useRef(state);
+  useEffect(() => {
+    const before = heard.current;
+    heard.current = state;
+    if (state.moves.length <= before.moves.length) return;
+    playSound('move');
+    if (!playing) playSound(status.tone === 'turn' ? 'draw' : status.tone, { delay: 0.3 });
+  });
   const canPlay = playing && !botTurn ? state.currentPlayer : null;
   const button = (name: string) => spriteUrl(manifest, `buttons/${name}`);
 
@@ -156,18 +167,7 @@ function CaroGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome:
           <IconButton src={button('redo')} label="Đi lại" onClick={redoMove} disabled={redo.length === 0} />
           <IconButton src={button('settings')} label="Cài đặt" onClick={() => setDialog('settings')} />
           <IconButton src={button('info')} label="Luật chơi" onClick={() => setDialog('info')} />
-          <IconButton
-            src={button('sound')}
-            label={`Âm thanh: ${soundOn ? 'bật' : 'tắt'} (chưa có file âm thanh)`}
-            pressed={soundOn}
-            onClick={() => setSoundOn(!soundOn)}
-          />
-          <IconButton
-            src={button('music')}
-            label={`Nhạc nền: ${musicOn ? 'bật' : 'tắt'} (chưa có file nhạc)`}
-            pressed={musicOn}
-            onClick={() => setMusicOn(!musicOn)}
-          />
+          <AudioButtons game="caro" button={button} />
         </div>
       </header>
 

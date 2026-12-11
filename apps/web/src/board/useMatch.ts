@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { play } from '../lib/audio';
 import { oneOf, usePersistentState } from '../lib/storage';
 
 export const MODES = ['bot', 'local'] as const;
@@ -163,6 +164,12 @@ export function useSelection<S, P>(state: S) {
   const selected = selection && selection.state === state ? selection.at : null;
   // Xóa hẳn lựa chọn cũ, để hoàn tác quay về đúng thế cờ đó không làm nó hiện lại.
   useEffect(() => setSelection(null), [state]);
-  const select = useCallback((at: P | null) => setSelection(at === null ? null : { state, at }), [state]);
+  const select = useCallback(
+    (at: P | null) => {
+      if (at !== null) play('select');
+      setSelection(at === null ? null : { state, at });
+    },
+    [state],
+  );
   return [selected, select] as const;
 }

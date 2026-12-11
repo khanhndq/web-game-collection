@@ -1,12 +1,14 @@
-import { type CSSProperties, type ReactNode, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Manifest, spriteUrl } from '../lib/assets';
-import { usePersistentState } from '../lib/storage';
-import { Dialog, IconButton, Segmented } from '../ui/controls';
+import { play, type SoundTheme } from '../lib/audio';
+import { AudioButtons, Dialog, IconButton, Segmented } from '../ui/controls';
 import { LEVEL_NAMES, LEVELS, type Match, type Status } from './useMatch';
 
 interface Props<S, M, Side extends string> {
   /** Tên lớp CSS của game, ví dụ 'chess'. */
   className: string;
+  /** Bộ tiếng của game. */
+  sounds: SoundTheme;
   title: string;
   manifest: Manifest;
   match: Match<S, M, Side>;
@@ -18,6 +20,8 @@ interface Props<S, M, Side extends string> {
   board: ReactNode;
   status: Status;
   statusIcon?: string;
+  /** Bên đến lượt đang bị chiếu (để phát tiếng báo chiếu). */
+  check?: boolean;
   sideOptions: { value: Side; label: string }[];
   /** Nút riêng của game đặt dưới dòng trạng thái (ví dụ xin hòa). */
   actions?: ReactNode;
@@ -36,9 +40,28 @@ type DialogId = 'settings' | 'info' | 'new' | 'resign';
 /** Khung màn chơi dùng chung cho các game cờ quân: thanh tiêu đề, bàn, bảng điều khiển và hộp thoại. */
 export function MatchScreen<S, M, Side extends string>(props: Props<S, M, Side>) {
   const { match, manifest } = props;
-  const [soundOn, setSoundOn] = usePersistentState('vnplay.sound', true);
-  const [musicOn, setMusicOn] = usePersistentState('vnplay.music', true);
   const [dialog, setDialog] = useState<DialogId | null>(null);
+
+  // Âm thanh theo diễn biến ván: nước đi, ăn quân, chiếu, hoàn tác, ván mới, kết thúc.
+  const captured = props.captures.reduce((sum, group) => sum + group.items.length, 0);
+  const heard = useRef({ state: match.state, ply: match.ply, game: match.game, captured });
+  /** Xin thua cũng ghi một thế cờ mới nhưng không có quân nào được đặt xuống. */
+  const quietMove = useRef(false);
+  useEffect(() => {
+    const before = heard.current;
+    heard.current = { state: match.state, ply: match.ply, game: match.game, captured };
+    if (before.state === match.state) return;
+    const quiet = quietMove.current;
+    quietMove.current = false;
+    if (match.game !== before.game) play('start');
+    else if (match.ply < before.ply) play('undo');
+    else {
+      if (!quiet) play(captured > before.captured ? 'capture' : 'move');
+      const { tone } = props.status;
+      if (match.finished) play(tone === 'turn' ? 'draw' : tone, { delay: quiet ? 0 : 0.3 });
+      else if (props.check) play('check', { delay: 0.12 });
+    }
+  });
   const button = (name: string) => spriteUrl(manifest, `buttons/${name}`);
   const inProgress = !match.finished && match.ply > 0;
   const requestNewGame = () => (inProgress ? setDialog('new') : match.newGame());
@@ -58,18 +81,7 @@ export function MatchScreen<S, M, Side extends string>(props: Props<S, M, Side>)
           )}
           <IconButton src={button('settings')} label="Cài đặt" onClick={() => setDialog('settings')} />
           <IconButton src={button('info')} label="Luật chơi" onClick={() => setDialog('info')} />
-          <IconButton
-            src={button('sound')}
-            label={`Âm thanh: ${soundOn ? 'bật' : 'tắt'} (chưa có file âm thanh)`}
-            pressed={soundOn}
-            onClick={() => setSoundOn(!soundOn)}
-          />
-          <IconButton
-            src={button('music')}
-            label={`Nhạc nền: ${musicOn ? 'bật' : 'tắt'} (chưa có file nhạc)`}
-            pressed={musicOn}
-            onClick={() => setMusicOn(!musicOn)}
-          />
+          <AudioButtons game={props.sounds} button={button} />
         </div>
       </header>
 
@@ -163,7 +175,10 @@ export function MatchScreen<S, M, Side extends string>(props: Props<S, M, Side>)
               className="primary"
               onClick={() => {
                 if (dialog === 'new') match.newGame();
-                else props.onResign();
+                else {
+                  quietMove.current = true;
+                  props.onResign();
+                }
                 close();
               }}
             >

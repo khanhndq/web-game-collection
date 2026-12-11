@@ -14,6 +14,7 @@ import {
   type Vec,
 } from '@vnplay/eight-ball';
 import { type KeyboardEvent, type PointerEvent, useCallback, useEffect, useMemo, useRef } from 'react';
+import { play } from '../lib/audio';
 import {
   CUE_LENGTH,
   CUE_PULL,
@@ -85,6 +86,10 @@ interface Sprite {
 
 const SINK_MS = 220;
 const MAX_STEPS_PER_FRAME = 24;
+/** Va chạm chậm hơn mức này (đơn vị bàn / giây) không phát tiếng: bi chỉ khẽ tựa vào nhau. */
+const MIN_IMPACT = 35;
+/** Độ to của tiếng va chạm theo tốc độ chạm; cú phá mạnh cho giá trị gần 1. */
+const loudness = (speed: number) => Math.min(1, (speed / 3500) ** 0.6);
 /** Đường dự đoán bi cái sau khi chạm dài bằng chừng này nhịp mô phỏng (~0,4 giây). */
 const PREVIEW_TICKS = 48;
 const PREVIEW_SEARCH_TICKS = 720;
@@ -328,6 +333,9 @@ export function PoolTable(props: Props) {
       const turnX = simulation.x.map(() => 0);
       const turnY = simulation.x.map(() => 0);
       const turnZ = simulation.x.map(() => 0);
+      // Cú chạm mạnh nhất trong khung hình này: mỗi khung chỉ phát một tiếng bi chạm bi và một tiếng chạm băng.
+      let clack = 0;
+      let thud = 0;
       for (let i = 0; i < due && simulation.moving; i++) {
         const xs = simulation.x.slice();
         const ys = simulation.y.slice();
@@ -335,7 +343,9 @@ export function PoolTable(props: Props) {
         for (const event of simulation.events) {
           if (event.type === 'pocket') {
             sinking.current.push({ id: event.ball, from: { x: xs[event.ball]!, y: ys[event.ball]! }, pocket: event.pocket, start: now });
-          }
+            play('pocket');
+          } else if (event.type === 'ball') clack = Math.max(clack, event.speed);
+          else thud = Math.max(thud, event.speed);
         }
         for (let id = 0; id < turnX.length; id++) {
           turnX[id]! += simulation.sx[id]! * TICK;
@@ -344,6 +354,8 @@ export function PoolTable(props: Props) {
         }
         done++;
       }
+      if (clack > MIN_IMPACT) play('ball', { intensity: loudness(clack) });
+      if (thud > MIN_IMPACT) play('cushion', { intensity: loudness(thud) });
       if (v) {
         turnX.forEach((dx, id) => {
           const dy = turnY[id]!;

@@ -24,8 +24,9 @@ import {
 } from '@vnplay/eight-ball';
 import { type CSSProperties, useCallback, useEffect, useState } from 'react';
 import { asset } from '../lib/assets';
+import { play } from '../lib/audio';
 import { oneOf, usePersistentState } from '../lib/storage';
-import { Dialog, IconButton, Segmented } from '../ui/controls';
+import { AudioButtons, Dialog, IconButton, Segmented } from '../ui/controls';
 import { PoolTable } from './PoolTable';
 import { BALL_COLORS } from './render';
 import { PowerPull } from './PowerPull';
@@ -98,8 +99,6 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
   const [difficulty, setDifficulty] = usePersistentState<Difficulty>('pool.difficulty', 'medium', oneOf(LEVELS));
   const [breaker, setBreaker] = usePersistentState<Breaker>('pool.breaker', 'me', oneOf(BREAKERS));
   const [guide, setGuide] = usePersistentState<(typeof ON_OFF)[number]>('pool.guide', 'on', oneOf(ON_OFF));
-  const [soundOn, setSoundOn] = usePersistentState('vnplay.sound', true);
-  const [musicOn, setMusicOn] = usePersistentState('vnplay.music', true);
 
   const [game, setGame] = useState<GameState>(() => createGame({ breaker: breaker === 'me' ? 0 : 1 }));
   const [gameKey, setGameKey] = useState(0);
@@ -129,6 +128,7 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
 
   const newGame = useCallback(
     (first: Breaker = breaker) => {
+      play('start');
       setGame(createGame({ breaker: mode === 'bot' && first === 'bot' ? 1 : 0 }));
       setGameKey((key) => key + 1);
       setShot(null);
@@ -142,13 +142,17 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
   );
 
   const startShot = useCallback((from: GameState, command: ShotCommand) => {
+    play('cue', { intensity: clampPower(command.power) });
     setShot({ simulation: createSimulation(from.balls, command), from });
   }, []);
 
   const onShotEnd = useCallback(
     (simulation: Simulation) => {
       if (!shot || shot.simulation !== simulation) return;
-      setGame(resolveShot(shot.from, ballsOf(simulation), summaryOf(simulation)));
+      const next = resolveShot(shot.from, ballsOf(simulation), summaryOf(simulation));
+      if (next.result) play(mode === 'bot' && next.result.winner !== HUMAN ? 'lose' : 'win', { delay: 0.35 });
+      else if (next.lastShot?.foul) play('foul', { delay: 0.15 });
+      setGame(next);
       setShot(null);
       setPreview(null);
       setBotAiming(false);
@@ -156,7 +160,7 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
       setElevation(0);
       setPower(0);
     },
-    [shot],
+    [shot, mode],
   );
 
   // Mỗi lượt mới của người chơi: hướng cơ sẵn về bi hợp lệ gần nhất.
@@ -246,18 +250,7 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
           <IconButton src={button('restart')} label="Ván mới" onClick={requestNewGame} />
           <IconButton src={button('settings')} label="Cài đặt" onClick={() => setDialog('settings')} />
           <IconButton src={button('info')} label="Luật chơi" onClick={() => setDialog('info')} />
-          <IconButton
-            src={button('sound')}
-            label={`Âm thanh: ${soundOn ? 'bật' : 'tắt'} (chưa có file âm thanh)`}
-            pressed={soundOn}
-            onClick={() => setSoundOn(!soundOn)}
-          />
-          <IconButton
-            src={button('music')}
-            label={`Nhạc nền: ${musicOn ? 'bật' : 'tắt'} (chưa có file nhạc)`}
-            pressed={musicOn}
-            onClick={() => setMusicOn(!musicOn)}
-          />
+          <AudioButtons game="eight-ball" button={button} />
         </div>
       </header>
 
@@ -502,6 +495,7 @@ export function EightBallScreen({ onHome }: { onHome: () => void }) {
                 else if (!game.result) {
                   setShot(null);
                   setGame(forfeit(shot?.from ?? game, resigning, 'resignation'));
+                  play(mode === 'bot' ? 'lose' : 'win');
                 }
                 close();
               }}
