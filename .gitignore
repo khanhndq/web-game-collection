@@ -5,6 +5,7 @@ __pycache__/
 tools/assets/.venv/
 assets-preview/
 .next/
+out/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
