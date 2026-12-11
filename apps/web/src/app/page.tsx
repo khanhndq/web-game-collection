@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { coverOf, GAMES } from '../games';
 import { asset } from '../lib/asset-url';
-import { jsonLd, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '../lib/site';
+import { jsonLd, pageUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '../lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: '/' },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: 'website',
-    url: '/',
+    url: SITE_URL,
     siteName: SITE_NAME,
     locale: 'vi_VN',
     title: SITE_TITLE,
@@ -31,7 +31,7 @@ export default function HomePage() {
         '@type': 'ListItem',
         position: index + 1,
         name: game.name,
-        url: `${SITE_URL}/${game.slug}`,
+        url: pageUrl(game.slug),
       })),
     },
   ];

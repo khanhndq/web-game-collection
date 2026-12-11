@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { coverOf, findGame, GAMES } from '../../games';
 import { asset } from '../../lib/asset-url';
-import { jsonLd, SITE_NAME, SITE_URL } from '../../lib/site';
+import { fileUrl, jsonLd, pageUrl, SITE_NAME, SITE_URL } from '../../lib/site';
 import { GameClient } from './GameClient';
 
 interface Props {
@@ -20,14 +20,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = findGame((await params).game);
   if (!game) return {};
-  const image = { url: asset(coverOf(game)), alt: `Bàn chơi ${game.name}` };
+  const image = { url: fileUrl(asset(coverOf(game))), alt: `Bàn chơi ${game.name}` };
   return {
     title: game.title,
     description: game.description,
-    alternates: { canonical: `/${game.slug}` },
+    alternates: { canonical: pageUrl(game.slug) },
     openGraph: {
       type: 'website',
-      url: `/${game.slug}`,
+      url: pageUrl(game.slug),
       siteName: SITE_NAME,
       locale: 'vi_VN',
       title: game.title,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GamePage({ params }: Props) {
   const game = findGame((await params).game);
   if (!game || !game.available) notFound();
-  const url = `${SITE_URL}/${game.slug}`;
+  const url = pageUrl(game.slug);
   const structured = [
     {
       '@context': 'https://schema.org',
@@ -49,7 +49,7 @@ export default async function GamePage({ params }: Props) {
       name: game.name,
       description: game.description,
       url,
-      image: `${SITE_URL}${asset(coverOf(game))}`,
+      image: fileUrl(asset(coverOf(game))),
       inLanguage: 'vi',
       gamePlatform: 'Trình duyệt web',
       applicationCategory: 'Game',
