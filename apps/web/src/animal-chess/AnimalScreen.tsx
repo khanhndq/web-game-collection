@@ -166,6 +166,7 @@ function AnimalGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHom
   return (
     <MatchScreen
       className="animal"
+      sounds="animal-chess"
       title="Cờ Thú"
       manifest={manifest}
       match={match}

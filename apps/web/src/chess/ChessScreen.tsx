@@ -173,6 +173,7 @@ function ChessGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome
     <>
       <MatchScreen
         className="chess"
+        sounds="chess"
         title="Cờ Vua"
         manifest={manifest}
         match={match}
@@ -180,6 +181,7 @@ function ChessGame({ manifest, onHome }: { manifest: Manifest<CellBoard>; onHome
         secondButton="redo"
         boardRatio={geometry.width / geometry.height}
         status={status}
+        check={checked && !result}
         statusIcon={result && !result.winner ? undefined : sprite(pieceSprite(shown, 'K'))}
         sideOptions={[
           { value: 'white', label: 'Trắng (đi trước)' },

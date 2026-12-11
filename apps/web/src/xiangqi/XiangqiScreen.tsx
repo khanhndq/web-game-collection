@@ -145,6 +145,7 @@ function XiangqiGame({ manifest, onHome }: { manifest: Manifest<PointBoard>; onH
   return (
     <MatchScreen
       className="xiangqi"
+      sounds="xiangqi"
       title="Cờ Tướng"
       manifest={manifest}
       match={match}
@@ -152,6 +153,7 @@ function XiangqiGame({ manifest, onHome }: { manifest: Manifest<PointBoard>; onH
       secondButton="restart"
       boardRatio={geometry.width / geometry.height}
       status={status}
+      check={checked}
       statusIcon={state.result && !state.result.winner ? undefined : sprite(`ui/side_${shown}`)}
       sideOptions={[
         { value: 'red', label: 'Đỏ (đi trước)' },
